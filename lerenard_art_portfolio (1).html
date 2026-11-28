@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Renardo — Art Portfolio</title>
+
+  <!-- Google Fonts: Roboto (Regular to Black 900, non-condensed) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind Configuration for Palette & Typography -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            portfolio: {
+              orange: '#FF5722',      // Vibrant Saturated Palette Orange
+              orangeDark: '#E64A19',  // Deep Burnt Orange Accent
+              black: '#0D0D0F',       // Deep Obsidian Black
+              charcoal: '#27272A',    // Flat Studio Gray (Left Pane)
+              gray: '#8E8E93',        // Neutral Studio Gray
+            },
+          },
+          fontFamily: {
+            sans: ['Roboto', 'sans-serif'],
+          },
+          width: {
+            'artwork-85': '85%',       // 85% width for the right-side artwork container
+            'pane-remaining': '15%',   // Remaining 15% flat gray left pane
+          },
+          keyframes: {
+            wordSlideIn: {
+              '0%': {
+                opacity: '0',
+                transform: 'translateX(-36px)',
+                clipPath: 'inset(0 100% 0 0)',
+              },
+              '100%': {
+                opacity: '1',
+                transform: 'translateX(0)',
+                clipPath: 'inset(0 0% 0 0)',
+              },
+            },
+            wordSlideOut: {
+              '0%': {
+                opacity: '1',
+                transform: 'translateX(0)',
+                clipPath: 'inset(0 0% 0 0)',
+              },
+              '100%': {
+                opacity: '0',
+                transform: 'translateX(28px)',
+                clipPath: 'inset(0 0 0 100%)',
+              },
+            },
+            v4rGrandIn: {
+              '0%': {
+                opacity: '0',
+                transform: 'translateY(24px) scale(0.88)',
+                clipPath: 'inset(0 100% 0 0)',
+              },
+              '100%': {
+                opacity: '1',
+                transform: 'translateY(0) scale(1)',
+                clipPath: 'inset(0 0% 0 0)',
+              },
+            },
+            v4rGrandOut: {
+              '0%': {
+                opacity: '1',
+                transform: 'translateY(0) scale(1)',
+                clipPath: 'inset(0 0% 0 0)',
+              },
+              '100%': {
+                opacity: '0',
+                transform: 'translateY(-24px) scale(1.12)',
+                clipPath: 'inset(0 0 0 100%)',
+              },
+            },
+            menuDropIn: {
+              '0%': {
+                opacity: '0',
+                transform: 'translateY(-18px)',
+                clipPath: 'inset(0 0 100% 0)',
+              },
+              '100%': {
+                opacity: '1',
+                transform: 'translateY(0)',
+                clipPath: 'inset(0 0 0% 0)',
+              },
+            },
+            fadeInRight: {
+              '0%': {
+                opacity: '0',
+                transform: 'translateX(44px)',
+              },
+              '100%': {
+                opacity: '1',
+                transform: 'translateX(0)',
+              },
+            },
+            galleryShine: {
+              '0%, 60%': {
+                transform: 'translateX(-160%) skewX(-24deg)',
+                opacity: '0',
+              },
+              '66%': {
+                opacity: '1',
+              },
+              '94%': {
+                transform: 'translateX(260%) skewX(-24deg)',
+                opacity: '1',
+              },
+              '100%': {
+                transform: 'translateX(260%) skewX(-24deg)',
+                opacity: '0',
+              },
+            },
+            leftPaneGradientLoop: {
+              '0%, 100%': {
+                backgroundPosition: '0% 10%',
+              },
+              '50%': {
+                backgroundPosition: '100% 90%',
+              },
+            },
+            // Seamless horizontal marquee tracks for the About Me animated wallpaper
+            wallpaperMarqueeLeft: {
+              '0%': {
+                transform: 'translate3d(0%, 0, 0)',
+              },
+              '100%': {
+                transform: 'translate3d(-50%, 0, 0)',
+              },
+            },
+            wallpaperMarqueeRight: {
+              '0%': {
+                transform: 'translate3d(-50%, 0, 0)',
+              },
+              '100%': {
+                transform: 'translate3d(0%, 0, 0)',
+              },
+            },
+            // Typewriter letter reveal: starts vibrant orange and settles into crisp white
+            renardoLetterIn: {
+              '0%': {
+                opacity: '0',
+                color: '#FF5722',
+              },
+              '45%': {
+                opacity: '1',
+                color: '#FF5722',
+              },
+              '100%': {
+                opacity: '1',
+                color: '#FFFFFF',
+              },
+            },
+            // 7-second loop: sliding orange font-color sweep + subtle retro emphasis
+            retroFuturisticLoop: {
+              '0%, 56%': {
+                backgroundPosition: '100% 0%',
+                transform: 'translateY(0px) scale(1)',
+                filter: 'drop-shadow(0 0 0px rgba(255, 87, 34, 0))',
+              },
+              '66%': {
+                backgroundPosition: '50% 0%',
+                transform: 'translateY(-1.5px) scale(1.03)',
+                filter: 'drop-shadow(0 0 10px rgba(255, 87, 34, 0.55))',
+              },
+              '78%': {
+                backgroundPosition: '0% 0%',
+                transform: 'translateY(0px) scale(1.02)',
+                filter: 'drop-shadow(0 0 8px rgba(255, 87, 34, 0.4))',
+              },
+              '92%, 100%': {
+                backgroundPosition: '100% 0%',
+                transform: 'translateY(0px) scale(1)',
+                filter: 'drop-shadow(0 0 0px rgba(255, 87, 34, 0))',
+              },
+            },
+          },
+          animation: {
+            'word-reveal': 'wordSlideIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'word-exit': 'wordSlideOut 0.5s cubic-bezier(0.7, 0, 0.84, 0) forwards',
+            'v4r-in': 'v4rGrandIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'v4r-out': 'v4rGrandOut 0.55s cubic-bezier(0.7, 0, 0.84, 0) forwards',
+            'menu-in': 'menuDropIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'fade-in-right': 'fadeInRight 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'gallery-shine': 'galleryShine 7s cubic-bezier(0.4, 0, 0.2, 1) infinite',
+            'left-pane-gradient': 'leftPaneGradientLoop 11s ease-in-out infinite',
+            'wallpaper-left': 'wallpaperMarqueeLeft 38s linear infinite',
+            'wallpaper-right': 'wallpaperMarqueeRight 44s linear infinite',
+            'wallpaper-left-slow': 'wallpaperMarqueeLeft 52s linear infinite',
+            'retro-futuristic': 'retroFuturisticLoop 7s cubic-bezier(0.22, 1, 0.36, 1) infinite',
+            'renardo-letter': 'renardoLetterIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-portfolio-black text-white font-sans antialiased m-0 p-0 overflow-x-hidden scroll-smooth selection:bg-portfolio-orange selection:text-white">
+
+  <!-- =====================================================================
+       TOP MENU BAR (Absolute-positioned at top right; enters at 2.0s)
+       ===================================================================== -->
+  <nav
+    aria-label="Primary Portfolio Navigation"
+    class="absolute top-0 right-0 z-40 flex flex-wrap items-center justify-end gap-2 sm:gap-3 p-5 sm:p-8"
+  >
+    <a
+      href="#about-me"
+      class="menu-item opacity-0 inline-block bg-portfolio-black/85 backdrop-blur-sm border border-white/15 hover:border-portfolio-orange hover:bg-portfolio-orange text-white font-sans font-medium uppercase text-xs sm:text-sm tracking-wider px-4 py-2 rounded transition-colors duration-200"
+    >
+      About Me
+    </a>
+    <a
+      href="#all-links"
+      class="menu-item opacity-0 inline-block bg-portfolio-black/85 backdrop-blur-sm border border-white/15 hover:border-portfolio-orange hover:bg-portfolio-orange text-white font-sans font-medium uppercase text-xs sm:text-sm tracking-wider px-4 py-2 rounded transition-colors duration-200"
+    >
+      All Links
+    </a>
+    <a
+      href="#open-for-comms"
+      class="menu-item opacity-0 inline-block bg-portfolio-orange hover:bg-portfolio-orangeDark text-white font-sans font-bold uppercase text-xs sm:text-sm tracking-wider px-4 py-2 rounded shadow-lg transition-colors duration-200"
+    >
+      Open for Comms
+    </a>
+    <a
+      href="https://techlerenard.github.io/LeRenard_leGallery/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="menu-item opacity-0 inline-block bg-portfolio-black/85 backdrop-blur-sm border border-white/15 hover:border-portfolio-orange hover:bg-portfolio-orange text-white font-sans font-medium uppercase text-xs sm:text-sm tracking-wider px-4 py-2 rounded transition-colors duration-200"
+    >
+      Gallery
+    </a>
+  </nav>
+
+  <!-- =====================================================================
+       SECTION 1: HERO / LANDING TOP SECTION (100% Width, Full Viewport Height)
+       Desktop Split: 15% Flat Gray Left Panel | 85% Right Artwork Image
+       ===================================================================== -->
+  <section
+    id="hero-landing"
+    aria-label="Portfolio Hero Section"
+    class="relative w-full min-h-screen h-screen flex flex-col md:flex-row overflow-hidden bg-portfolio-black"
+  >
+    <!-- LEFT PANEL (15% on Desktop): Animated Orange-Black-Gray Gradient & Lower-Left Overlapping Typography -->
+    <div
+      style="background-image: linear-gradient(155deg, #27272A 0%, #0D0D0F 34%, #7C2D12 62%, #FF5722 82%, #18181B 100%); background-size: 300% 300%;"
+      class="relative z-20 w-full md:w-[15%] h-[45%] md:h-full bg-portfolio-charcoal animate-left-pane-gradient border-b md:border-b-0 md:border-r border-portfolio-orange/30 flex flex-col justify-end p-6 sm:p-8 lg:pl-10 lg:pb-12 overflow-visible"
+    >
+      
+      <!-- Lower-Left Typography Stage (Holds both V4R Monogram & Full Stacked Phrase) -->
+      <div class="relative z-20 flex items-end select-none">
+
+        <!-- STAGE A: Large 'V4R' Monogram (Appears for 2s, then grand disappears) -->
+        <div
+          id="v4r-monogram"
+          aria-hidden="true"
+          class="absolute bottom-0 left-0 z-30 pointer-events-none opacity-0"
+        >
+          <span class="inline-block whitespace-nowrap bg-portfolio-orange text-white font-sans font-black uppercase text-6xl sm:text-7xl md:text-[11vw] leading-[0.88] tracking-tighter py-1 px-3 shadow-2xl">
+            V4R
+          </span>
+        </div>
+
+        <!-- STAGE B: Lower-Left Stacked Phrase Container -->
+        <h1
+          id="phrase-container"
+          class="relative z-20 flex flex-col items-start gap-[0.22em] text-3xl sm:text-4xl md:text-[4.4vw]"
+        >
+          <span class="phrase-word inline-block w-fit whitespace-nowrap bg-portfolio-orange text-white font-sans font-normal uppercase leading-[0.95] tracking-tight py-0 px-[5px] opacity-0 transition-transform duration-300 ease-out hover:translate-x-2">
+            VIRTUOUS
+          </span>
+          <span class="phrase-word inline-block w-fit whitespace-nowrap bg-portfolio-orange text-white font-sans font-normal uppercase leading-[0.95] tracking-tight py-0 px-[5px] opacity-0 transition-transform duration-300 ease-out hover:translate-x-2">
+            VULPES
+          </span>
+          <span class="phrase-word inline-block w-fit whitespace-nowrap bg-portfolio-orange text-white font-sans font-normal uppercase leading-[0.95] tracking-tight py-0 px-[5px] opacity-0 transition-transform duration-300 ease-out hover:translate-x-2">
+            VISUALITIES
+          </span>
+          <span class="phrase-word inline-block w-fit whitespace-nowrap bg-portfolio-orange text-white font-sans font-normal uppercase leading-[0.95] tracking-tight py-0 px-[5px] opacity-0 transition-transform duration-300 ease-out hover:translate-x-2">
+            VERIFIABLY
+          </span>
+          <span class="phrase-word inline-block w-fit whitespace-nowrap bg-portfolio-orange text-white font-sans font-normal uppercase leading-[0.95] tracking-tight py-0 px-[5px] opacity-0 transition-transform duration-300 ease-out hover:translate-x-2">
+            REAL
+          </span>
+        </h1>
+
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL (85% on Desktop): Full-Height Cover Artwork -->
+    <div class="relative z-10 w-full md:w-[85%] h-[55%] md:h-full bg-portfolio-black overflow-hidden">
+      <!-- Primary Artwork Image -->
+      <img
+        id="landing-artwork"
+        src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/refs/heads/main/landing_page.jpg"
+        alt="Renardo Featured Landing Artwork"
+        class="w-full h-full object-cover object-center block"
+        onerror="this.onerror=null; this.src='https://placehold.co/1000x1400/1A1A1E/FF5722?text=RENARDO%0ALANDING+ARTWORK';"
+      />
+    </div>
+
+  </section>
+
+  <!-- =====================================================================
+       SECTION 2: ABOUT ME (Same Full-Viewport Height as Top Hero Section)
+       ===================================================================== -->
+  <section
+    id="about-me"
+    aria-label="About Me Section"
+    class="relative w-full min-h-screen lg:h-screen bg-portfolio-charcoal border-t border-white/10 px-6 sm:px-10 lg:px-16 py-12 lg:py-0 flex items-center justify-center overflow-hidden"
+  >
+    <!-- Animated 6-Artwork Diagonal Mosaic Wallpaper Background -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+    >
+      <!-- Tilted Multi-Row Continuous Artwork Streams -->
+      <div class="absolute -inset-x-32 -inset-y-24 flex flex-col justify-center gap-5 -rotate-6 scale-110 opacity-30">
+        <!-- Row 1: Drifts Left -->
+        <div class="flex w-max gap-5 animate-wallpaper-left will-change-transform">
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Gitara%20with%20Boni.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/boni%20x%20cerelac.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/wuff%20x%20clear.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Wuffnon%201st%20retro%20try.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/meowie%20retro.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Renardo%201st%20retro%20try.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <!-- Seamless Duplicate Set -->
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Gitara%20with%20Boni.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/boni%20x%20cerelac.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/wuff%20x%20clear.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Wuffnon%201st%20retro%20try.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/meowie%20retro.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Renardo%201st%20retro%20try.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+        </div>
+
+        <!-- Row 2: Drifts Right -->
+        <div class="flex w-max gap-5 animate-wallpaper-right will-change-transform">
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Wuffnon%201st%20retro%20try.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-portfolio-orange/30 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/meowie%20retro.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-portfolio-orange/30 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Renardo%201st%20retro%20try.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-portfolio-orange/30 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Gitara%20with%20Boni.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-portfolio-orange/30 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/boni%20x%20cerelac.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-portfolio-orange/30 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/wuff%20x%20clear.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-portfolio-orange/30 shadow-xl" />
+          <!-- Seamless Duplicate Set -->
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Wuffnon%201st%20retro%20try.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-portfolio-orange/30 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/meowie%20retro.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-portfolio-orange/30 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Renardo%201st%20retro%20try.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-portfolio-orange/30 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Gitara%20with%20Boni.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-portfolio-orange/30 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/boni%20x%20cerelac.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-portfolio-orange/30 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/wuff%20x%20clear.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-portfolio-orange/30 shadow-xl" />
+        </div>
+
+        <!-- Row 3: Drifts Left (Slow) -->
+        <div class="flex w-max gap-5 animate-wallpaper-left-slow will-change-transform">
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/boni%20x%20cerelac.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Renardo%201st%20retro%20try.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Gitara%20with%20Boni.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/meowie%20retro.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/wuff%20x%20clear.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Wuffnon%201st%20retro%20try.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <!-- Seamless Duplicate Set -->
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/boni%20x%20cerelac.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Renardo%201st%20retro%20try.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Gitara%20with%20Boni.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/meowie%20retro.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/wuff%20x%20clear.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+          <img src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Wuffnon%201st%20retro%20try.jpg" alt="" class="h-44 sm:h-52 lg:h-60 w-auto object-cover border border-white/15 shadow-xl" />
+        </div>
+      </div>
+
+      <!-- Layered Obsidian/Charcoal Vignette & Orange Atmospheric Glow for Crisp Text Contrast -->
+      <div
+        style="background: radial-gradient(circle at 75% 20%, rgba(255, 87, 34, 0.16) 0%, rgba(39, 39, 42, 0.78) 45%, rgba(13, 13, 15, 0.92) 100%);"
+        class="absolute inset-0 backdrop-blur-[2px]"
+      ></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-14">
+      
+      <!-- Left Column: Flat Blue Square Profile Picture Container (No Border, Sharp Corners) -->
+      <div class="w-full sm:w-72 md:w-72 lg:w-80 xl:w-96 shrink-0">
+        <div class="relative aspect-square w-full bg-blue-600 shadow-2xl overflow-hidden">
+          <img
+            id="artist-pfp"
+            src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/refs/heads/main/pfp.png"
+            alt="Renardo Artist Profile Picture"
+            class="w-full h-full object-cover object-center bg-blue-600 block"
+            onerror="this.onerror=null; this.src='https://placehold.co/600x600/2563EB/FFFFFF?text=RENARDO%0APFP';"
+          />
+        </div>
+      </div>
+
+      <!-- Right Column: About Me Bio & Explore Gallery Button (Sharp Square Corners) -->
+      <div class="flex-1 flex flex-col justify-center">
+        <span class="inline-block w-fit bg-portfolio-orange text-white font-sans font-bold uppercase text-xs sm:text-sm tracking-widest px-2.5 py-1 mb-3">
+          ABOUT ME
+        </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white mb-4">
+          RENARDO
+        </h2>
+
+        <p class="about-paragraph opacity-0 text-zinc-200 text-sm sm:text-base lg:text-[1.02rem] leading-relaxed mb-3.5">
+          Welcome to <span class="text-portfolio-orange font-bold">LeRenard's Gallery!</span> Roam freely like a fox—or whatever animal fursona you embody—across his art page. Renardo is dedicated to traditional methods of crafting each furry obra maestra, featuring the finest brushwork, bizarre themes, and expressive forms.
+        </p>
+
+        <p class="about-paragraph opacity-0 text-zinc-200 text-sm sm:text-base lg:text-[1.02rem] leading-relaxed mb-3.5">
+          Renardo is a Pinoy fox who loves the aesthetics of retro-furryism (a play on retro-futurism). Like a curious fox, he is captivated by classic illustration styles ranging from Art Nouveau and Art Deco to pre- and post-WWI American illustration.
+        </p>
+
+        <p class="about-paragraph opacity-0 text-zinc-200 text-sm sm:text-base lg:text-[1.02rem] leading-relaxed mb-3.5">
+          This fox has practiced traditional mediums since 2025. He initially used gouache and poster paint to emulate Hirohiko Araki's coloring style, and he has now transitioned to acrylics to bring his retro-furryism pieces to life.
+        </p>
+
+        <p class="about-paragraph opacity-0 text-zinc-200 text-sm sm:text-base lg:text-[1.02rem] leading-relaxed mb-6">
+          What makes his art
+          <span
+            style="background-image: linear-gradient(90deg, #FF5722 0%, #FFB74D 35%, #FF5722 50%, #FFFFFF 58%, #FFFFFF 100%); background-size: 240% 100%;"
+            class="inline-block font-black uppercase tracking-wider px-1 mx-0.5 bg-clip-text text-transparent border-b-2 border-portfolio-orange/70 animate-retro-futuristic"
+          >RETRO-FUTURISTIC</span>?
+          To be honest, even he isn't quite sure—though perhaps furries all over the world will understand it. On the side, Renardo loves '80s music, instrumental synthwave, dreamcore, electronic tracks through the 2000s, romantic emo songs, and a mix of modern hits.
+        </p>
+
+        <!-- Quick Action Link (Sharp Square Corners; Commission Info Removed) -->
+        <div id="about-buttons" class="opacity-0 flex flex-wrap items-center gap-4">
+          <a
+            href="https://techlerenard.github.io/LeRenard_leGallery/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-portfolio-orange hover:bg-portfolio-orangeDark text-white font-bold uppercase text-sm tracking-wider px-6 py-3 transition-colors duration-200"
+          >
+            Explore Gallery
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: OPEN FOR COMMS (Full-Height Section with 228px Parallax Top)
+       ===================================================================== -->
+  <section
+    id="open-for-comms"
+    aria-label="Open for Commissions Section"
+    class="relative z-30 w-full min-h-screen lg:h-screen bg-portfolio-black border-t border-white/10 flex flex-col overflow-visible"
+  >
+    <!-- Top Image Container: 100% Width, 228px Height, Temporary Flat Blue Fill -->
+    <div
+      id="parallax-container"
+      class="relative z-10 w-full h-[228px] shrink-0 bg-blue-600 overflow-hidden"
+    >
+      <img
+        id="parallax-banner"
+        src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/refs/heads/main/parallax_image.jpg"
+        alt="Renardo Portfolio Parallax Banner"
+        class="absolute top-0 left-0 max-w-none select-none pointer-events-none will-change-transform block"
+        onerror="this.onerror=null; this.style.display='none';"
+      />
+    </div>
+
+    <!-- Remaining Section Body Area: 2-Slide Horizontal Carousel -->
+    <div class="relative z-20 flex-1 w-full flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-6 overflow-visible">
+      <div class="w-full max-w-6xl mx-auto overflow-visible">
+
+        <!-- Compact Arrow & Play/Pause Slide Controls Bar -->
+        <div class="flex items-center justify-end gap-2 mb-5">
+          <div class="inline-flex items-center bg-portfolio-charcoal border border-white/15">
+            <button
+              type="button"
+              id="comms-prev-btn"
+              aria-label="Previous Slide"
+              title="Previous Slide"
+              class="w-10 h-10 flex items-center justify-center hover:bg-portfolio-orange text-white text-base font-bold transition-colors duration-200 cursor-pointer"
+            >
+              &#8592;
+            </button>
+            <button
+              type="button"
+              id="comms-play-pause-btn"
+              aria-label="Pause Slideshow"
+              title="Pause Slideshow"
+              class="w-11 h-10 flex items-center justify-center border-x border-white/15 bg-portfolio-orange hover:bg-portfolio-orangeDark text-white text-sm font-bold transition-colors duration-200 cursor-pointer"
+            >
+              &#10074;&#10074;
+            </button>
+            <button
+              type="button"
+              id="comms-next-btn"
+              aria-label="Next Slide"
+              title="Next Slide"
+              class="w-10 h-10 flex items-center justify-center hover:bg-portfolio-orange text-white text-base font-bold transition-colors duration-200 cursor-pointer"
+            >
+              &#8594;
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Sliding Viewport -->
+        <div id="comms-slider-viewport" class="w-full overflow-x-clip overflow-y-visible">
+          <div
+            id="comms-slides-track"
+            class="flex w-[300%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform"
+            style="transform: translateX(0%);"
+          >
+
+            <!-- ===============================================================
+                 SLIDE 1 (1/3 of track): COMMISSION INQUIRY FORM
+                 =============================================================== -->
+            <div
+              id="comms-slide-1"
+              class="w-1/3 shrink-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pr-0 lg:pr-4"
+            >
+              <!-- Left Column: Commission Status & Direct Email Info -->
+              <div class="lg:col-span-5 flex flex-col justify-center">
+                <div class="inline-flex items-center gap-2 w-fit bg-portfolio-orange text-white font-sans font-bold uppercase text-xs sm:text-sm tracking-widest px-2.5 py-1 mb-4">
+                  <span class="w-2 h-2 bg-white inline-block"></span>
+                  OPEN FOR COMMS
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-white mb-4">
+                  Commission Inquiry
+                </h2>
+                <p class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-6">
+                  Ask Renardo to draw something for you. Perhaps, drop the prompts you wish to see on your wishes. This fox will create the piece traditionally.
+                </p>
+
+                <!-- Direct Email Display & One-Click Copy -->
+                <div class="bg-portfolio-charcoal border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <span class="block text-[11px] uppercase tracking-widest text-zinc-400 mb-0.5">
+                      Direct Commission Email
+                    </span>
+                    <span id="comms-target-email" class="text-sm sm:text-base font-medium text-white select-all">
+                      itzjhezlerenard@gmail.com
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    id="copy-email-btn"
+                    class="w-fit bg-portfolio-black hover:bg-portfolio-orange border border-white/20 hover:border-portfolio-orange text-white font-medium uppercase text-xs tracking-wider px-3.5 py-2 transition-colors duration-200 cursor-pointer"
+                  >
+                    Copy Email
+                  </button>
+                </div>
+
+                <!-- Sample Artworks Prompt & View the Gallery Button -->
+                <div class="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <p class="text-zinc-300 text-sm leading-relaxed">
+                    Want to see my sample artworks first?
+                  </p>
+                  <a
+                    id="view-gallery-btn"
+                    href="https://techlerenard.github.io/LeRenard_leGallery/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="relative overflow-hidden w-fit shrink-0 bg-portfolio-black hover:bg-portfolio-orange border border-white/20 hover:border-portfolio-orange text-white font-bold uppercase text-xs tracking-wider px-5 py-2.5 transition-colors duration-200"
+                  >
+                    <!-- 7-Second Infinite Sliding Orange Gradient Shine -->
+                    <span
+                      aria-hidden="true"
+                      class="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-portfolio-orange/85 to-transparent animate-gallery-shine"
+                    ></span>
+                    <span class="relative z-10">View the Gallery</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right Column: Commission Text Box & Submit Form -->
+              <div class="lg:col-span-7">
+                <form
+                  id="comms-form"
+                  class="bg-portfolio-charcoal border border-white/10 p-6 sm:p-8 flex flex-col gap-4"
+                >
+                  <!-- Top Row: Name / Handle & Commission Type -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="comms-name" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">
+                        Your Name / Handle
+                      </label>
+                      <input
+                        type="text"
+                        id="comms-name"
+                        name="name"
+                        required
+                        placeholder="e.g. Alex / @alexart"
+                        class="w-full bg-portfolio-black border border-white/15 focus:border-portfolio-orange focus:outline-none text-white placeholder-zinc-500 text-sm px-3.5 py-2.5 transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label for="comms-type" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">
+                        Commission Type
+                      </label>
+                      <select
+                        id="comms-type"
+                        name="type"
+                        class="w-full bg-portfolio-black border border-white/15 focus:border-portfolio-orange focus:outline-none text-white text-sm px-3.5 py-2.5 transition-colors"
+                      >
+                        <option value="A3 Poster Style Promo (Php 900 / $15 USD)">A3 Poster Style Promo (Php 900 / $15 USD)</option>
+                        <option value="Character Illustration">Character Illustration</option>
+                        <option value="Portrait / Icon">Portrait / Icon</option>
+                        <option value="Full Scene / Concept Art">Full Scene / Concept Art</option>
+                        <option value="Custom / Other">Custom / Other</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Main Commission Message Text Box -->
+                  <div>
+                    <label for="comms-message" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">
+                      Commission Details &amp; Ideas
+                    </label>
+                    <textarea
+                      id="comms-message"
+                      name="message"
+                      rows="4"
+                      required
+                      placeholder="Describe your idea, character details, pose, mood, or reference links..."
+                      class="w-full bg-portfolio-black border border-white/15 focus:border-portfolio-orange focus:outline-none text-white placeholder-zinc-500 text-sm p-3.5 resize-none transition-colors"
+                    ></textarea>
+                  </div>
+
+                  <!-- Submit Button & Inline Feedback Status -->
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                    <button
+                      type="submit"
+                      class="bg-portfolio-orange hover:bg-portfolio-orangeDark text-white font-bold uppercase text-sm tracking-wider px-7 py-3 transition-colors duration-200 cursor-pointer"
+                    >
+                      Submit Inquiry
+                    </button>
+
+                    <p id="comms-status" class="text-xs sm:text-sm text-zinc-300 hidden"></p>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- ===============================================================
+                 SLIDE 2 (1/3 of track): LARGE OVERLAPPING A3 POSTER PROMO
+                 =============================================================== -->
+            <div
+              id="comms-slide-2"
+              class="w-1/3 shrink-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center px-0 lg:px-4 overflow-visible"
+            >
+              <!-- Left Column: Large Tilted A3 Poster Overlapping Top Parallax & Bottom Section -->
+              <div class="lg:col-span-5 relative z-40 flex items-center justify-center overflow-visible">
+                <div
+                  class="relative w-64 sm:w-80 lg:w-[27rem] xl:w-[29rem] aspect-[1/1.414] bg-portfolio-charcoal border-4 border-white shadow-[0_34px_75px_rgba(0,0,0,0.92)] -rotate-3 hover:rotate-0 transition-transform duration-300 -mt-20 -mb-14 lg:-mt-44 lg:-mb-32 overflow-hidden"
+                >
+                  <img
+                    src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/refs/heads/main/Saan%20Ka%20Pupunta.jpg"
+                    alt="Saan Ka Pupunta — A3 Poster Style Sample by Renardo"
+                    class="w-full h-full object-cover object-center block"
+                    onerror="this.onerror=null; this.src='https://placehold.co/600x848/18181B/FF5722?text=A3+POSTER%0ASAMPLE';"
+                  />
+                  <span class="absolute top-3 left-3 bg-portfolio-orange text-white font-black uppercase text-[10px] tracking-widest px-2.5 py-1 shadow-md">
+                    A3 POSTER SAMPLE
+                  </span>
+                </div>
+              </div>
+
+              <!-- Right Column: Catchy Promo Offer & Direct DM Call-to-Actions -->
+              <div class="lg:col-span-7 bg-portfolio-charcoal border border-white/10 p-6 sm:p-8 flex flex-col justify-center">
+                <div class="inline-flex items-center gap-2 w-fit bg-portfolio-orange text-white font-sans font-bold uppercase text-xs tracking-widest px-2.5 py-1 mb-3">
+                  <span class="w-2 h-2 bg-white inline-block"></span>
+                  RENARDO'S FAVORITE STYLE IN PROMO
+                </div>
+
+                <h2 class="text-2xl sm:text-4xl lg:text-[2.65rem] font-black uppercase tracking-tight leading-[1.02] text-white mb-3">
+                  Turn Your Concept Into a Bold A3 Poster.
+                </h2>
+
+                <p class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-5">
+                  With A3 size paper, your fursona... or with your friends, will be painted. The sample artwork layout design varies on what prompts you give. Renardo usually finishes an artwork in 4 days but he will tell the time-table.
+                </p>
+
+                <!-- Promotional Rate Box -->
+                <div class="bg-portfolio-black border-l-4 border-portfolio-orange p-4 sm:p-5 mb-5">
+                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span class="text-3xl sm:text-4xl font-black uppercase tracking-tight text-portfolio-orange">
+                      &#8369;900 PHP
+                    </span>
+                    <span class="text-zinc-400 font-bold uppercase text-sm">or</span>
+                    <span class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
+                      $15 USD
+                    </span>
+                  </div>
+                  <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                    * Promo base rate for A3 poster-style artwork. Money transfer fees and currency conversion fees are not included.
+                  </p>
+                </div>
+
+                <!-- Action Buttons: DM via Email or Discord -->
+                <div class="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    id="promo-book-email-btn"
+                    class="bg-portfolio-orange hover:bg-portfolio-orangeDark text-white font-bold uppercase text-xs sm:text-sm tracking-wider px-5 py-3 transition-colors duration-200 cursor-pointer"
+                  >
+                    DM via Email
+                  </button>
+                  <button
+                    type="button"
+                    id="promo-copy-discord-btn"
+                    class="bg-portfolio-black hover:bg-zinc-900 border border-white/20 hover:border-portfolio-orange text-white font-bold uppercase text-xs sm:text-sm tracking-wider px-5 py-3 transition-colors duration-200 cursor-pointer"
+                  >
+                    DM on Discord: le_renardo
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===============================================================
+                 SLIDE 3 (1/3 of track): RENARDO SAYS POSE & PROMPT CHAT BUBBLE
+                 =============================================================== -->
+            <div
+              id="comms-slide-3"
+              class="w-1/3 shrink-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pl-0 lg:pl-4 overflow-visible"
+            >
+              <!-- Left Column: Renardo Pose Sketch Image -->
+              <div class="lg:col-span-4 flex items-center justify-center">
+                <div class="relative w-52 sm:w-64 lg:w-full max-w-[310px] drop-shadow-[0_24px_38px_rgba(0,0,0,0.9)]">
+                  <img
+                    src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/renardo_says.png"
+                    alt="Renardo dynamic pose sketch"
+                    class="w-full h-auto block select-none"
+                    onerror="this.onerror=null; this.src='https://placehold.co/500x600/0D0D0F/FFFFFF?text=RENARDO+POSE';"
+                  />
+                </div>
+              </div>
+
+              <!-- Right Column: "Renardo says" + Speech Bubble with 2s Orange-to-White Typewriter -->
+              <div class="lg:col-span-8 flex flex-col justify-center">
+                <div class="inline-flex items-center gap-2 w-fit bg-portfolio-orange text-white font-sans font-black uppercase text-xs sm:text-sm tracking-widest px-3 py-1 mb-3 shadow-md">
+                  <span class="w-2 h-2 bg-white inline-block"></span>
+                  Renardo says
+                </div>
+
+                <!-- Speech Bubble Container with Left Pointer Tail on Desktop -->
+                <div class="relative bg-portfolio-charcoal border-2 border-portfolio-orange/80 p-5 sm:p-7 shadow-2xl">
+                  <!-- Left Speech Bubble Pointer (Desktop) -->
+                  <span
+                    aria-hidden="true"
+                    class="hidden lg:block absolute top-10 -left-3 w-5 h-5 bg-portfolio-charcoal border-l-2 border-b-2 border-portfolio-orange/80 rotate-45"
+                  ></span>
+                  <!-- Top Speech Bubble Pointer (Mobile/Tablet) -->
+                  <span
+                    aria-hidden="true"
+                    class="block lg:hidden absolute -top-3 left-10 w-5 h-5 bg-portfolio-charcoal border-l-2 border-t-2 border-portfolio-orange/80 rotate-45"
+                  ></span>
+
+                  <p
+                    id="renardo-says-typewriter"
+                    data-full-text="Hmmmm, when I put your fursona to the artwork, I would usually put a pose. So, uhm, maybe, as much as possible the whole body, from head to toe is seen. But if a pose focuses on the position of the hands, then below the waist could be cropped. But if a pose is like action jumping, the whole body can be seen. It depends. Maybe it actually depends on your prompts, hehehehe. I like dynamic poses. But if you actually said like &quot;I want to see myself on an ordinary day drinking coffee&quot;, I imagine that you are sitting on a chair, on a cafe. Your lower body maybe cropped because of the table. But if you said &quot;I want to see myself drinking coffee with a pose like this &lt;sends image&gt;&quot; Then it is whole body, then whole body it is!"
+                    class="text-sm sm:text-base lg:text-[1.03rem] leading-relaxed font-normal text-white min-h-[11rem] sm:min-h-[9.5rem]"
+                  >
+                    Hmmmm, when I put your fursona to the artwork, I would usually put a pose. So, uhm, maybe, as much as possible the whole body, from head to toe is seen. But if a pose focuses on the position of the hands, then below the waist could be cropped. But if a pose is like action jumping, the whole body can be seen. It depends. Maybe it actually depends on your prompts, hehehehe. I like dynamic poses. But if you actually said like "I want to see myself on an ordinary day drinking coffee", I imagine that you are sitting on a chair, on a cafe. Your lower body maybe cropped because of the table. But if you said "I want to see myself drinking coffee with a pose like this &lt;sends image&gt;" Then it is whole body, then whole body it is!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 4: ALL LINKS (Full-Height Section for TikTok & Discord)
+       ===================================================================== -->
+  <section
+    id="all-links"
+    aria-label="All Links Section"
+    class="relative w-full min-h-screen h-screen bg-portfolio-charcoal border-t border-white/10 px-6 sm:px-10 lg:px-16 flex flex-col justify-between py-12 overflow-hidden"
+  >
+    <!-- Top Spacer for Vertical Balance -->
+    <div class="hidden sm:block"></div>
+
+    <!-- Centered Links Content -->
+    <div class="w-full max-w-5xl mx-auto">
+      <div class="mb-8 sm:mb-10 flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8">
+        <!-- Sharp Square Link Profile Picture -->
+        <div class="w-28 h-28 sm:w-36 sm:h-36 shrink-0 bg-blue-600 shadow-2xl overflow-hidden">
+          <img
+            id="links-pfp"
+            src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/refs/heads/main/Link_pfp.png"
+            alt="Renardo Social Links Profile Picture"
+            class="w-full h-full object-cover object-center bg-blue-600 block"
+            onerror="this.onerror=null; this.src='https://placehold.co/400x400/2563EB/FFFFFF?text=RENARDO';"
+          />
+        </div>
+
+        <!-- Heading & Intro Copy -->
+        <div>
+          <span class="inline-block w-fit bg-portfolio-orange text-white font-sans font-bold uppercase text-xs sm:text-sm tracking-widest px-2.5 py-1 mb-4">
+            ALL LINKS
+          </span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-white mb-3">
+            Connect With Renardo
+          </h2>
+          <p class="text-zinc-300 text-sm sm:text-base max-w-xl leading-relaxed">
+            Follow artwork updates and process clips on TikTok, or reach out directly on Discord.
+          </p>
+        </div>
+      </div>
+
+      <!-- Two-Column Social Links Grid (Sharp Square Corners) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+
+        <!-- TIKTOK CARD -->
+        <a
+          href="https://www.tiktok.com/@etz_jhezrenard.18?is_from_webapp=1&sender_device=pc"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit Renardo on TikTok"
+          class="group bg-portfolio-black border border-white/15 hover:border-portfolio-orange p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200"
+        >
+          <div class="flex items-start justify-between">
+            <!-- Sharp Square TikTok Icon Badge -->
+            <div class="w-12 h-12 bg-portfolio-charcoal group-hover:bg-portfolio-orange text-white flex items-center justify-center transition-colors duration-200">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-widest text-zinc-400 group-hover:text-portfolio-orange transition-colors">
+              Open Profile &#8599;
+            </span>
+          </div>
+
+          <div class="mt-8">
+            <h3 class="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white mb-1">
+              TikTok
+            </h3>
+            <p class="text-portfolio-orange font-medium text-sm sm:text-base tracking-wide mb-2">
+              @etz_jhezrenard.18
+            </p>
+            <p class="text-zinc-400 text-xs sm:text-sm">
+              Art reels, timelapses, and visual showcases
+            </p>
+          </div>
+        </a>
+
+        <!-- DISCORD CARD -->
+        <div
+          id="discord-card"
+          role="button"
+          tabindex="0"
+          aria-label="Copy Renardo Discord Tag"
+          class="group bg-portfolio-black border border-white/15 hover:border-portfolio-orange p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200 cursor-pointer"
+        >
+          <div class="flex items-start justify-between">
+            <!-- Sharp Square Discord Icon Badge -->
+            <div class="w-12 h-12 bg-portfolio-charcoal group-hover:bg-portfolio-orange text-white flex items-center justify-center transition-colors duration-200">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+              </svg>
+            </div>
+            <button
+              type="button"
+              id="copy-discord-btn"
+              class="bg-portfolio-charcoal group-hover:bg-portfolio-orange text-white font-bold uppercase text-xs tracking-wider px-3 py-1.5 transition-colors duration-200 cursor-pointer"
+            >
+              Copy Tag
+            </button>
+          </div>
+
+          <div class="mt-8">
+            <h3 class="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white mb-1">
+              Discord
+            </h3>
+            <p id="discord-handle" class="text-portfolio-orange font-medium text-sm sm:text-base tracking-wide mb-2 select-all">
+              le_renardo
+            </p>
+            <p class="text-zinc-400 text-xs sm:text-sm">
+              Direct messages &amp; commission discussions
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Minimal Portfolio Footer Strip -->
+    <footer class="w-full max-w-5xl mx-auto pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400 uppercase tracking-wider">
+      <span>&copy; LeRenard — Art Portfolio</span>
+      <span class="text-zinc-500">Just a Pinoy Retro-Furryist Traditional Artist</span>
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       VIEW THE GALLERY HOVER PEEP OVERLAY (6 Portrait Furry Art Cards)
+       ===================================================================== -->
+  <div
+    id="gallery-peep-overlay"
+    aria-hidden="true"
+    class="fixed inset-0 z-50 pointer-events-none overflow-hidden"
+  >
+    <!-- Left Peep 1 (Upper-Left) -->
+    <div
+      data-peep-side="left"
+      data-peep-x="-32%"
+      data-peep-y="0px"
+      data-peep-tilt="4deg"
+      class="gallery-peep-card fixed top-[6%] left-0 w-40 sm:w-52 md:w-64 lg:w-[280px] max-w-[280px] drop-shadow-[0_22px_35px_rgba(0,0,0,0.85)] transition-transform duration-200 ease-out"
+      style="transform: translate3d(-120%, 0px, 0px) rotate(4deg);"
+    >
+      <img
+        src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Gitara%20with%20Boni.jpg"
+        alt="Gitara with Boni by Renardo"
+        class="w-full h-auto block"
+      />
+    </div>
+
+    <!-- Left Peep 2 (Middle-Left: 20% Larger & Closer to Center) -->
+    <div
+      data-peep-side="left"
+      data-peep-x="-8%"
+      data-peep-y="0px"
+      data-peep-tilt="3deg"
+      class="gallery-peep-card fixed top-[32%] left-0 z-10 w-48 sm:w-64 md:w-72 lg:w-[336px] max-w-[336px] drop-shadow-[0_26px_42px_rgba(0,0,0,0.92)] transition-transform duration-200 ease-out"
+      style="transform: translate3d(-120%, 0px, 0px) rotate(3deg);"
+    >
+      <img
+        src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/boni%20x%20cerelac.jpg"
+        alt="Boni x Cerelac by Renardo"
+        class="w-full h-auto block"
+      />
+    </div>
+
+    <!-- Left Peep 3 (Lower-Left) -->
+    <div
+      data-peep-side="left"
+      data-peep-x="-34%"
+      data-peep-y="0px"
+      data-peep-tilt="5deg"
+      class="gallery-peep-card fixed top-[60%] left-0 w-40 sm:w-52 md:w-64 lg:w-[280px] max-w-[280px] drop-shadow-[0_22px_35px_rgba(0,0,0,0.85)] transition-transform duration-200 ease-out"
+      style="transform: translate3d(-120%, 0px, 0px) rotate(5deg);"
+    >
+      <img
+        src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/wuff%20x%20clear.jpg"
+        alt="Wuff x Clear by Renardo"
+        class="w-full h-auto block"
+      />
+    </div>
+
+    <!-- Right Peep 1 (Upper-Right) -->
+    <div
+      data-peep-side="right"
+      data-peep-x="32%"
+      data-peep-y="0px"
+      data-peep-tilt="-4deg"
+      class="gallery-peep-card fixed top-[8%] right-0 w-40 sm:w-52 md:w-64 lg:w-[280px] max-w-[280px] drop-shadow-[0_22px_35px_rgba(0,0,0,0.85)] transition-transform duration-200 ease-out"
+      style="transform: translate3d(120%, 0px, 0px) rotate(-4deg);"
+    >
+      <img
+        src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Wuffnon%201st%20retro%20try.jpg"
+        alt="Wuffnon 1st Retro Try by Renardo"
+        class="w-full h-auto block"
+      />
+    </div>
+
+    <!-- Right Peep 2 (Middle-Right: 20% Larger & Closer to Center) -->
+    <div
+      data-peep-side="right"
+      data-peep-x="8%"
+      data-peep-y="0px"
+      data-peep-tilt="-3deg"
+      class="gallery-peep-card fixed top-[34%] right-0 z-10 w-48 sm:w-64 md:w-72 lg:w-[336px] max-w-[336px] drop-shadow-[0_26px_42px_rgba(0,0,0,0.92)] transition-transform duration-200 ease-out"
+      style="transform: translate3d(120%, 0px, 0px) rotate(-3deg);"
+    >
+      <img
+        src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/meowie%20retro.jpg"
+        alt="Meowie Retro by Renardo"
+        class="w-full h-auto block"
+      />
+    </div>
+
+    <!-- Right Peep 3 (Lower-Right) -->
+    <div
+      data-peep-side="right"
+      data-peep-x="33%"
+      data-peep-y="0px"
+      data-peep-tilt="-5deg"
+      class="gallery-peep-card fixed top-[62%] right-0 w-40 sm:w-52 md:w-64 lg:w-[280px] max-w-[280px] drop-shadow-[0_22px_35px_rgba(0,0,0,0.85)] transition-transform duration-200 ease-out"
+      style="transform: translate3d(120%, 0px, 0px) rotate(-5deg);"
+    >
+      <img
+        src="https://raw.githubusercontent.com/TechLeRenard/renardo-portfolio-assets/main/Renardo%201st%20retro%20try.jpg"
+        alt="Renardo 1st Retro Try by Renardo"
+        class="w-full h-auto block"
+      />
+    </div>
+  </div>
+
+  <!-- Choreographed Intro & Loop Controller -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      // =====================================================================
+      // RESILIENT IMAGE LOADER (Auto-Normalizes GitHub URLs + Auto-Retries)
+      // =====================================================================
+      function toDirectRawUrl(url) {
+        if (!url || url.startsWith('data:') || url.includes('placehold.co')) return url;
+        return url
+          .replace('https://github.com/', 'https://raw.githubusercontent.com/')
+          .replace('/blob/', '/')
+          .replace('/refs/heads/', '/')
+          .replace(/\?raw=true$/i, '');
+      }
+
+      function hardenImageElement(img, maxRetries = 3) {
+        if (!img || img.dataset.hardened === 'true') return;
+        img.dataset.hardened = 'true';
+
+        const initialSrc = img.getAttribute('src');
+        if (!initialSrc || initialSrc.startsWith('data:')) return;
+
+        const cleanBaseUrl = toDirectRawUrl(initialSrc);
+        if (cleanBaseUrl !== initialSrc) {
+          img.src = cleanBaseUrl;
+        }
+
+        const fallbackAttr = img.getAttribute('onerror');
+        img.removeAttribute('onerror');
+
+        let attempt = 0;
+
+        img.addEventListener('error', () => {
+          if (attempt < maxRetries) {
+            attempt += 1;
+            const delayMs = attempt * 900;
+            const separator = cleanBaseUrl.includes('?') ? '&' : '?';
+            setTimeout(() => {
+              img.src = `${cleanBaseUrl}${separator}retry=${attempt}_${Date.now()}`;
+            }, delayMs);
+          } else if (fallbackAttr) {
+            const match = fallbackAttr.match(/this\.src=['"]([^'"]+)['"]/);
+            if (match && match[1]) {
+              img.src = match[1];
+            } else if (fallbackAttr.includes("display='none'")) {
+              img.style.display = 'none';
+            }
+          }
+        });
+      }
+
+      document.querySelectorAll('img').forEach((img) => hardenImageElement(img));
+
+      // =====================================================================
+      // SECTION 1: HERO V4R MONOGRAM & STACKED PHRASE CHOREOGRAPHY
+      // =====================================================================
+      const v4rEl = document.getElementById('v4r-monogram');
+      const wordEls = Array.from(document.querySelectorAll('.phrase-word'));
+      const menuEls = Array.from(document.querySelectorAll('.menu-item'));
+
+      // Trigger Top Menu Bar entrance once at 2.0 seconds after page load
+      setTimeout(() => {
+        menuEls.forEach((item, idx) => {
+          item.style.animationDelay = `${idx * 110}ms`;
+          item.classList.add('animate-menu-in');
+        });
+      }, 2000);
+
+      // Initial pass + 2 repeat loops = 3 total cycles, ending on the full phrase
+      const maxRepeatLoops = 2;
+      let completedLoops = 0;
+
+      // Helper to force clean CSS keyframe restart
+      function restartAnimation(el, className, delayMs = 0) {
+        if (!el) return;
+        el.classList.remove('animate-v4r-in', 'animate-v4r-out', 'animate-word-reveal', 'animate-word-exit');
+        el.style.animationDelay = `${delayMs}ms`;
+        void el.offsetWidth; // Force reflow
+        el.classList.add(className);
+      }
+
+      function runSequenceCycle() {
+        // Ensure all 5 phrase words start hidden
+        wordEls.forEach((word) => {
+          word.classList.remove('animate-word-reveal', 'animate-word-exit');
+          word.style.opacity = '0';
+        });
+
+        // 1. Grand entrance of large 'V4R'
+        restartAnimation(v4rEl, 'animate-v4r-in', 0);
+
+        // 2. After 2 seconds, grand disappearance of 'V4R'
+        setTimeout(() => {
+          restartAnimation(v4rEl, 'animate-v4r-out', 0);
+        }, 2000);
+
+        // 3. Once 'V4R' finishes disappearing (~500ms), trigger grand staggered entrance of the 5 words
+        setTimeout(() => {
+          wordEls.forEach((word, idx) => {
+            word.style.opacity = ''; // Hand opacity control back to keyframes
+            restartAnimation(word, 'animate-word-reveal', idx * 120);
+          });
+        }, 2500);
+
+        // 4. After 7 seconds of the phrase entrance, repeat loop if under the 2-loop limit
+        if (completedLoops < maxRepeatLoops) {
+          setTimeout(() => {
+            // Grand exit of the 5 words before V4R returns
+            wordEls.forEach((word, idx) => {
+              restartAnimation(word, 'animate-word-exit', idx * 60);
+            });
+
+            // Start next cycle once words clear out
+            setTimeout(() => {
+              completedLoops += 1;
+              runSequenceCycle();
+            }, 650);
+          }, 9500); // 2500ms phrase entrance start + 7000ms display = 9500ms
+        }
+      }
+
+      // Kick off the Hero sequence
+      runSequenceCycle();
+
+      // =====================================================================
+      // SECTION 2: ABOUT ME SCROLL-REVEAL CONTROLLER
+      // =====================================================================
+      const aboutSection = document.getElementById('about-me');
+      const aboutParagraphs = Array.from(document.querySelectorAll('.about-paragraph'));
+      const aboutButtons = document.getElementById('about-buttons');
+      let aboutAnimated = false;
+
+      function triggerAboutAnimation() {
+        if (aboutAnimated) return;
+        aboutAnimated = true;
+
+        // 1. Paragraphs fade and slide in from the right immediately
+        aboutParagraphs.forEach((p) => {
+          p.style.animationDelay = '0ms';
+          p.classList.add('animate-fade-in-right');
+        });
+
+        // 2. Buttons fade and slide in from the right after a 0.5s (500ms) delay
+        if (aboutButtons) {
+          aboutButtons.style.animationDelay = '500ms';
+          aboutButtons.classList.add('animate-fade-in-right');
+        }
+      }
+
+      if (aboutSection && 'IntersectionObserver' in window) {
+        const aboutObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+                triggerAboutAnimation();
+                aboutObserver.unobserve(aboutSection);
+              }
+            });
+          },
+          {
+            threshold: [0.45],
+          }
+        );
+
+        aboutObserver.observe(aboutSection);
+      } else {
+        triggerAboutAnimation();
+      }
+
+      // =====================================================================
+      // SECTION 3: SCROLL-LINKED PARALLAX BANNER CONTROLLER
+      // =====================================================================
+      const parallaxContainer = document.getElementById('parallax-container');
+      const parallaxBanner = document.getElementById('parallax-banner');
+
+      function updateParallaxBanner() {
+        if (!parallaxContainer || !parallaxBanner || parallaxBanner.style.display === 'none') return;
+
+        const containerRect = parallaxContainer.getBoundingClientRect();
+        const containerW = parallaxContainer.offsetWidth || window.innerWidth;
+        const containerH = parallaxContainer.offsetHeight || 228;
+        const naturalW = parallaxBanner.naturalWidth || 1920;
+        const naturalH = parallaxBanner.naturalHeight || 600;
+
+        // Ensure image covers banner height + vertical parallax travel room, and spans wider than viewport
+        const scale = Math.max((containerH + 110) / naturalH, (containerW * 1.2) / naturalW);
+        const renderW = Math.ceil(naturalW * scale);
+        const renderH = Math.ceil(naturalH * scale);
+
+        parallaxBanner.style.width = `${renderW}px`;
+        parallaxBanner.style.height = `${renderH}px`;
+
+        const viewportH = window.innerHeight || document.documentElement.clientHeight;
+        const progress = Math.min(
+          1,
+          Math.max(0, (viewportH - containerRect.top) / (viewportH + containerH))
+        );
+
+        const maxShiftX = Math.max(0, renderW - containerW);
+        const maxShiftY = Math.max(0, renderH - containerH);
+        const offsetX = -(maxShiftX * progress);
+        const offsetY = -(maxShiftY * progress);
+
+        parallaxBanner.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0px)`;
+      }
+
+      if (parallaxBanner) {
+        parallaxBanner.addEventListener('load', updateParallaxBanner);
+        window.addEventListener('scroll', updateParallaxBanner, { passive: true });
+        window.addEventListener('resize', updateParallaxBanner);
+        updateParallaxBanner();
+      }
+
+      // =====================================================================
+      // SECTION 3: 3-SLIDE ANIMATED CAROUSEL, TYPEWRITER & PLAY/PAUSE CONTROLLER
+      // =====================================================================
+      const commsSlidesTrack = document.getElementById('comms-slides-track');
+      const commsPrevBtn = document.getElementById('comms-prev-btn');
+      const commsNextBtn = document.getElementById('comms-next-btn');
+      const commsPlayPauseBtn = document.getElementById('comms-play-pause-btn');
+      const promoBookEmailBtn = document.getElementById('promo-book-email-btn');
+      const promoCopyDiscordBtn = document.getElementById('promo-copy-discord-btn');
+      const renardoSaysEl = document.getElementById('renardo-says-typewriter');
+      const totalCommsSlides = 3;
+      let activeCommsSlide = 0; // 0 = Inquiry, 1 = A3 Poster Promo, 2 = Renardo Says
+      let isCommsAutoPlaying = true;
+      let commsAutoTimer = null;
+
+      // Build per-character spans so all letters type in across exactly 2.0 seconds (orange -> white)
+      function triggerRenardoSaysTypewriter() {
+        if (!renardoSaysEl) return;
+        const fullText = renardoSaysEl.dataset.fullText || renardoSaysEl.textContent.trim();
+        const chars = Array.from(fullText);
+        const totalRevealSpanMs = 1550; // Leaves ~450ms for the final letters to finish orange->white at 2.0s
+        const stepDelay = chars.length > 1 ? totalRevealSpanMs / (chars.length - 1) : 0;
+
+        renardoSaysEl.innerHTML = '';
+        const fragment = document.createDocumentFragment();
+
+        chars.forEach((char, idx) => {
+          const span = document.createElement('span');
+          span.textContent = char;
+          span.style.opacity = '0';
+          span.style.color = '#FF5722';
+          span.style.animationDelay = `${(idx * stepDelay).toFixed(1)}ms`;
+          span.className = 'animate-renardo-letter';
+          fragment.appendChild(span);
+        });
+
+        renardoSaysEl.appendChild(fragment);
+      }
+
+      function goToCommsSlide(slideIndex) {
+        activeCommsSlide = ((slideIndex % totalCommsSlides) + totalCommsSlides) % totalCommsSlides;
+        if (commsSlidesTrack) {
+          const shiftPercent = (activeCommsSlide * 100) / totalCommsSlides;
+          commsSlidesTrack.style.transform = `translate3d(-${shiftPercent}%, 0px, 0px)`;
+        }
+        if (activeCommsSlide === 2) {
+          triggerRenardoSaysTypewriter();
+        }
+      }
+
+      function syncPlayPauseButtonUI() {
+        if (!commsPlayPauseBtn) return;
+        if (isCommsAutoPlaying) {
+          commsPlayPauseBtn.innerHTML = '&#10074;&#10074;'; // Pause icon
+          commsPlayPauseBtn.setAttribute('aria-label', 'Pause Slideshow');
+          commsPlayPauseBtn.setAttribute('title', 'Pause Slideshow');
+          commsPlayPauseBtn.classList.add('bg-portfolio-orange', 'text-white');
+          commsPlayPauseBtn.classList.remove('bg-portfolio-black', 'text-portfolio-orange');
+        } else {
+          commsPlayPauseBtn.innerHTML = '&#9654;'; // Play icon
+          commsPlayPauseBtn.setAttribute('aria-label', 'Play Slideshow');
+          commsPlayPauseBtn.setAttribute('title', 'Play Slideshow (5s)');
+          commsPlayPauseBtn.classList.remove('bg-portfolio-orange', 'text-white');
+          commsPlayPauseBtn.classList.add('bg-portfolio-black', 'text-portfolio-orange');
+        }
+      }
+
+      function stopCommsAutoplay() {
+        isCommsAutoPlaying = false;
+        if (commsAutoTimer) {
+          clearInterval(commsAutoTimer);
+          commsAutoTimer = null;
+        }
+        syncPlayPauseButtonUI();
+      }
+
+      function startCommsAutoplay() {
+        if (commsAutoTimer) clearInterval(commsAutoTimer);
+        isCommsAutoPlaying = true;
+        syncPlayPauseButtonUI();
+        commsAutoTimer = setInterval(() => {
+          goToCommsSlide(activeCommsSlide + 1);
+        }, 5000);
+      }
+
+      function resetCommsAutoplayIfRunning() {
+        if (isCommsAutoPlaying) {
+          startCommsAutoplay();
+        }
+      }
+
+      if (commsPrevBtn) {
+        commsPrevBtn.addEventListener('click', () => {
+          goToCommsSlide(activeCommsSlide - 1);
+          resetCommsAutoplayIfRunning();
+        });
+      }
+
+      if (commsNextBtn) {
+        commsNextBtn.addEventListener('click', () => {
+          goToCommsSlide(activeCommsSlide + 1);
+          resetCommsAutoplayIfRunning();
+        });
+      }
+
+      if (commsPlayPauseBtn) {
+        commsPlayPauseBtn.addEventListener('click', () => {
+          if (isCommsAutoPlaying) {
+            stopCommsAutoplay();
+          } else {
+            startCommsAutoplay();
+          }
+        });
+      }
+
+      // Start the 5-second automatic slideshow immediately on load
+      startCommsAutoplay();
+
+      if (promoBookEmailBtn) {
+        promoBookEmailBtn.addEventListener('click', () => {
+          const typeSelect = document.getElementById('comms-type');
+          const msgBox = document.getElementById('comms-message');
+          if (typeSelect) typeSelect.value = 'A3 Poster Style Promo (Php 900 / $15 USD)';
+          stopCommsAutoplay();
+          goToCommsSlide(0);
+          if (msgBox) msgBox.focus();
+        });
+      }
+
+      if (promoCopyDiscordBtn) {
+        promoCopyDiscordBtn.addEventListener('click', () => {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = 'le_renardo';
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            promoCopyDiscordBtn.textContent = 'Copied: le_renardo!';
+            setTimeout(() => {
+              promoCopyDiscordBtn.textContent = 'DM on Discord: le_renardo';
+            }, 2200);
+          } catch (err) {
+            promoCopyDiscordBtn.textContent = 'le_renardo';
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      // =====================================================================
+      // SECTION 3: OPEN FOR COMMS EMAIL SUBMISSION & CLIPBOARD HELPER
+      // =====================================================================
+      const commsForm = document.getElementById('comms-form');
+      const commsStatus = document.getElementById('comms-status');
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const TARGET_EMAIL = 'itzjhezlerenard@gmail.com';
+
+      function showCommsStatus(message, isHighlight = false) {
+        if (!commsStatus) return;
+        commsStatus.textContent = message;
+        commsStatus.classList.remove('hidden', 'text-zinc-300', 'text-portfolio-orange');
+        commsStatus.classList.add(isHighlight ? 'text-portfolio-orange' : 'text-zinc-300');
+      }
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = TARGET_EMAIL;
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            copyEmailBtn.textContent = 'Copied!';
+            setTimeout(() => {
+              copyEmailBtn.textContent = 'Copy Email';
+            }, 2000);
+          } catch (err) {
+            showCommsStatus(`Email: ${TARGET_EMAIL}`, true);
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      if (commsForm) {
+        commsForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const clientName = document.getElementById('comms-name').value.trim();
+          const commType = document.getElementById('comms-type').value;
+          const messageBody = document.getElementById('comms-message').value.trim();
+
+          if (!messageBody) return;
+
+          const subject = encodeURIComponent(`[Commission Inquiry - ${commType}] from ${clientName || 'Client'}`);
+          const body = encodeURIComponent(
+            `Name / Handle: ${clientName}\nCommission Type: ${commType}\n\nCommission Details:\n${messageBody}`
+          );
+
+          // Open visitor's default email app pre-addressed to itzjhezlerenard@gmail.com
+          window.location.href = `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
+
+          showCommsStatus(`Opening your mail app to send to ${TARGET_EMAIL}...`, true);
+        });
+      }
+
+      // =====================================================================
+      // SECTION 4: DISCORD TAG COPY HELPER
+      // =====================================================================
+      const discordCard = document.getElementById('discord-card');
+      const copyDiscordBtn = document.getElementById('copy-discord-btn');
+      const discordHandleEl = document.getElementById('discord-handle');
+
+      function copyDiscordHandle() {
+        if (!discordHandleEl || !copyDiscordBtn) return;
+        const handleText = discordHandleEl.textContent.trim();
+        const tempInput = document.createElement('textarea');
+        tempInput.value = handleText;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          copyDiscordBtn.textContent = 'Copied!';
+          setTimeout(() => {
+            copyDiscordBtn.textContent = 'Copy Tag';
+          }, 2000);
+        } catch (err) {
+          copyDiscordBtn.textContent = handleText;
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      if (discordCard) {
+        discordCard.addEventListener('click', copyDiscordHandle);
+        discordCard.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            copyDiscordHandle();
+          }
+        });
+      }
+
+      // =====================================================================
+      // SECTION 3: VIEW THE GALLERY HOVER PEEP (6 Furry Portrait Rectangles)
+      // =====================================================================
+      const viewGalleryBtn = document.getElementById('view-gallery-btn');
+      const peepCards = Array.from(document.querySelectorAll('.gallery-peep-card'));
+      const peepImages = peepCards.map((card) => card.querySelector('img')).filter(Boolean);
+
+      // Snapshot the 6 portrait artwork sources & alt labels so they shuffle cleanly each hover
+      const artworkPool = peepImages.map((img) => ({
+        src: img.getAttribute('src'),
+        alt: img.getAttribute('alt'),
+      }));
+
+      // Fisher-Yates shuffle helper for randomizing artwork order on every hover
+      function shuffleArtworks(items) {
+        const copy = items.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      // Randomize artwork assignment and subtle inward tilt angles on every hover
+      function prepareNextPeep() {
+        const shuffledArts = shuffleArtworks(artworkPool);
+
+        peepCards.forEach((card, index) => {
+          const img = card.querySelector('img');
+          const artItem = shuffledArts[index % shuffledArts.length];
+          if (img && artItem) {
+            img.setAttribute('src', artItem.src);
+            img.setAttribute('alt', artItem.alt);
+          }
+
+          const side = card.dataset.peepSide;
+          const magnitude = (Math.random() * 4.5 + 2.5).toFixed(1); // Subtle 2.5deg to 7.0deg inward lean
+          const inwardAngle = side === 'left' ? magnitude : -magnitude;
+          card.dataset.peepTilt = `${inwardAngle}deg`;
+        });
+      }
+
+      function showPeepCards() {
+        prepareNextPeep();
+        peepCards.forEach((card, index) => {
+          const peepX = card.dataset.peepX || '0%';
+          const peepY = card.dataset.peepY || '0px';
+          const tilt = card.dataset.peepTilt || '0deg';
+          card.style.transitionDelay = `${index * 20}ms`;
+          card.style.transform = `translate3d(${peepX}, ${peepY}, 0px) rotate(${tilt})`;
+        });
+      }
+
+      function hidePeepCards() {
+        peepCards.forEach((card) => {
+          const side = card.dataset.peepSide;
+          const hiddenX = side === 'left' ? '-120%' : '120%';
+          const tilt = card.dataset.peepTilt || '0deg';
+          card.style.transitionDelay = '0ms';
+          card.style.transform = `translate3d(${hiddenX}, 0px, 0px) rotate(${tilt})`;
+        });
+      }
+
+      if (viewGalleryBtn && peepCards.length > 0) {
+        let isHoveringGalleryBtn = false;
+        let autoPeepTimeout = null;
+
+        viewGalleryBtn.addEventListener('mouseenter', () => {
+          isHoveringGalleryBtn = true;
+          if (autoPeepTimeout) {
+            clearTimeout(autoPeepTimeout);
+            autoPeepTimeout = null;
+          }
+          showPeepCards();
+        });
+
+        viewGalleryBtn.addEventListener('mouseleave', () => {
+          isHoveringGalleryBtn = false;
+          hidePeepCards();
+        });
+
+        viewGalleryBtn.addEventListener('focus', () => {
+          isHoveringGalleryBtn = true;
+          showPeepCards();
+        });
+
+        viewGalleryBtn.addEventListener('blur', () => {
+          isHoveringGalleryBtn = false;
+          hidePeepCards();
+        });
+
+        // Trigger the peek-in animation once when the top 50% of Section 3 is visible
+        const commsSection = document.getElementById('open-for-comms');
+        let hasAutoPeeked = false;
+
+        if (commsSection && 'IntersectionObserver' in window) {
+          const commsPeepObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting && entry.intersectionRatio >= 0.5 && !hasAutoPeeked) {
+                  hasAutoPeeked = true;
+                  commsPeepObserver.unobserve(commsSection);
+
+                  showPeepCards();
+                  autoPeepTimeout = setTimeout(() => {
+                    if (!isHoveringGalleryBtn) {
+                      hidePeepCards();
+                    }
+                    autoPeepTimeout = null;
+                  }, 1400);
+                }
+              });
+            },
+            {
+              threshold: [0.5],
+            }
+          );
+
+          commsPeepObserver.observe(commsSection);
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

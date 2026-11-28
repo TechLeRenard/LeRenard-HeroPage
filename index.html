@@ -761,13 +761,14 @@
                     class="block lg:hidden absolute -top-3 left-10 w-5 h-5 bg-portfolio-charcoal border-l-2 border-t-2 border-portfolio-orange/80 rotate-45"
                   ></span>
 
-                  <p
+                  <div
                     id="renardo-says-typewriter"
-                    data-full-text="Hmmmm, when I put your fursona to the artwork, I would usually put a pose. So, uhm, maybe, as much as possible the whole body, from head to toe is seen. But if a pose focuses on the position of the hands, then below the waist could be cropped. But if a pose is like action jumping, the whole body can be seen. It depends. Maybe it actually depends on your prompts, hehehehe. I like dynamic poses. But if you actually said like &quot;I want to see myself on an ordinary day drinking coffee&quot;, I imagine that you are sitting on a chair, on a cafe. Your lower body maybe cropped because of the table. But if you said &quot;I want to see myself drinking coffee with a pose like this &lt;sends image&gt;&quot; Then it is whole body, then whole body it is!"
-                    class="text-sm sm:text-base lg:text-[1.03rem] leading-relaxed font-normal text-white min-h-[11rem] sm:min-h-[9.5rem]"
+                    class="flex items-center text-sm sm:text-base lg:text-[1.03rem] leading-relaxed font-normal text-white min-h-[11rem] sm:min-h-[9.5rem]"
                   >
-                    Hmmmm, when I put your fursona to the artwork, I would usually put a pose. So, uhm, maybe, as much as possible the whole body, from head to toe is seen. But if a pose focuses on the position of the hands, then below the waist could be cropped. But if a pose is like action jumping, the whole body can be seen. It depends. Maybe it actually depends on your prompts, hehehehe. I like dynamic poses. But if you actually said like "I want to see myself on an ordinary day drinking coffee", I imagine that you are sitting on a chair, on a cafe. Your lower body maybe cropped because of the table. But if you said "I want to see myself drinking coffee with a pose like this &lt;sends image&gt;" Then it is whole body, then whole body it is!
-                  </p>
+                    <p id="renardo-says-message" class="w-full">
+                      Hmmmm, when I put your fursona to the artwork, I would usually put a pose. So, uhm, maybe, as much as possible the whole body, from head to toe is seen. But if a pose focuses on the position of the hands, then below the waist could be cropped. But if a pose is like action jumping, the whole body can be seen. It depends. Maybe it actually depends on your prompts, hehehehe. I like dynamic poses. But if you actually said like "I want to see myself on an ordinary day drinking coffee", I imagine that you are sitting on a chair, on a cafe. Your lower body maybe cropped because of the table. But if you said "I want to see myself drinking coffee with a pose like this &lt;sends image&gt;" Then it is whole body, then whole body it is!
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1228,21 +1229,33 @@
       const commsPlayPauseBtn = document.getElementById('comms-play-pause-btn');
       const promoBookEmailBtn = document.getElementById('promo-book-email-btn');
       const promoCopyDiscordBtn = document.getElementById('promo-copy-discord-btn');
-      const renardoSaysEl = document.getElementById('renardo-says-typewriter');
+      const renardoSaysMessageEl = document.getElementById('renardo-says-message');
       const totalCommsSlides = 3;
       let activeCommsSlide = 0; // 0 = Inquiry, 1 = A3 Poster Promo, 2 = Renardo Says
       let isCommsAutoPlaying = true;
       let commsAutoTimer = null;
+      let renardoSaysVisitCount = 0;
 
-      // Build per-character spans so all letters type in across exactly 2.0 seconds (orange -> white)
+      const renardoSaysSets = [
+        // SET 1 (1st, 3rd, 5th... appearance)
+        'Hmmmm, when I put your fursona to the artwork, I would usually put a pose. So, uhm, maybe, as much as possible the whole body, from head to toe is seen. But if a pose focuses on the position of the hands, then below the waist could be cropped. But if a pose is like action jumping, the whole body can be seen. It depends. Maybe it actually depends on your prompts, hehehehe. I like dynamic poses. But if you actually said like "I want to see myself on an ordinary day drinking coffee", I imagine that you are sitting on a chair, on a cafe. Your lower body maybe cropped because of the table. But if you said "I want to see myself drinking coffee with a pose like this <sends image>" Then it is whole body, then whole body it is!',
+        // SET 2 (2nd, 4th, 6th... appearance)
+        'I could make traditional arts only. So... you know... when the artwork is finished, I could only make small changes at the end. It will be scanned then I will give the digital copy. If you actually want the physical copy, then you have to pay the parcel-delivery fee. Hehehehehe.',
+      ];
+
+      // Alternates between SET 1 and SET 2 on each appearance and types all letters across 2.0s (orange -> white)
       function triggerRenardoSaysTypewriter() {
-        if (!renardoSaysEl) return;
-        const fullText = renardoSaysEl.dataset.fullText || renardoSaysEl.textContent.trim();
-        const chars = Array.from(fullText);
-        const totalRevealSpanMs = 1550; // Leaves ~450ms for the final letters to finish orange->white at 2.0s
-        const stepDelay = chars.length > 1 ? totalRevealSpanMs / (chars.length - 1) : 0;
+        if (!renardoSaysMessageEl) return;
 
-        renardoSaysEl.innerHTML = '';
+        const currentSetText = renardoSaysSets[renardoSaysVisitCount % renardoSaysSets.length];
+        renardoSaysVisitCount += 1;
+
+        const chars = Array.from(currentSetText);
+        const totalChars = chars.length;
+        const totalRevealSpanMs = 1550; // Leaves ~450ms for the final letters to finish orange->white at 2.0s
+        const stepDelay = totalChars > 1 ? totalRevealSpanMs / (totalChars - 1) : 0;
+
+        renardoSaysMessageEl.innerHTML = '';
         const fragment = document.createDocumentFragment();
 
         chars.forEach((char, idx) => {
@@ -1255,7 +1268,7 @@
           fragment.appendChild(span);
         });
 
-        renardoSaysEl.appendChild(fragment);
+        renardoSaysMessageEl.appendChild(fragment);
       }
 
       function goToCommsSlide(slideIndex) {
